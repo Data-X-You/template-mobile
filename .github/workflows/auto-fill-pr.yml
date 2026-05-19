@@ -1,0 +1,86 @@
+name: Auto-fill PR
+
+on:
+  pull_request:
+    types: [opened]
+
+permissions:
+  pull-requests: write
+
+jobs:
+  fill:
+    name: Auto-fill PR body
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const pr = context.payload.pull_request
+
+            // Don't overwrite a body the author already wrote
+            if ((pr.body ?? "").trim()) return
+
+            const branch = pr.head.ref
+
+            // --- Change type: detect from branch prefix ---
+            const check = (val, match) => val ? "x" : " "
+            const isFeat    = /^feat(ure)?\//.test(branch)
+            const isFix     = /^fix(\/|bug)/.test(branch)
+            const isBreaking= /^breaking\//.test(branch)
+            const isRefactor= /^refactor\//.test(branch)
+            const isChore   = /^(chore|docs|test|ci)\//.test(branch)
+
+            const changeType = [
+              `- [${check(isFix)}] Bug fix`,
+              `- [${check(isFeat)}] New feature`,
+              `- [${check(isBreaking)}] Breaking change`,
+              `- [${check(isRefactor)}] Refactor`,
+              `- [${check(isChore)}] Documentation / chore`,
+            ].join("\n")
+
+            // --- Affected apps/packages: scan changed files ---
+            const { data: files } = await github.rest.pulls.listFiles({
+              owner: context.repo.owner,
+              repo:  context.repo.repo,
+              pull_number: pr.number,
+              per_page: 100,
+            })
+            const paths = files.map(f => f.filename)
+            const hit = (prefix) => paths.some(p => p.startsWith(prefix))
+
+            const affected = [
+              ["app/ (screens / navigation)", hit("app/")],
+              ["src/lib/supabase",            hit("src/lib/")],
+              ["app.json (config)",           paths.includes("app.json")],
+              [".github / CI / infra",        hit(".github/")],
+            ].map(([name, checked]) => `- [${checked ? "x" : " "}] ${name}`).join("\n")
+
+            const issueMatch = branch.match(/(?:^|[\/_-])(\d{2,})/)?.[1]
+            const closes = issueMatch ? `Closes #${issueMatch}` : `<!-- Closes #123 -->`
+
+            const body = [
+              "## Summary", "",
+              "<!-- What does this PR change and why? -->", "",
+              "## Type of change", "", changeType, "",
+              "## Affected areas", "", affected, "",
+              "## Platform tested", "",
+              "- [ ] iOS Simulator",
+              "- [ ] Android Emulator",
+              "- [ ] Physical device",
+              "",
+              "## Checklist", "",
+              "- [ ] `pnpm lint` passes",
+              "- [ ] `pnpm typecheck` passes",
+              "- [ ] No secrets committed",
+              "- [ ] UI changes tested on both platforms",
+              "",
+              "## Screenshots", "", "<!-- For UI changes, add before/after screenshots -->", "",
+              "## Related issues", "", closes,
+            ].join("\n")
+
+            await github.rest.pulls.update({
+              owner: context.repo.owner,
+              repo:  context.repo.repo,
+              pull_number: pr.number,
+              body,
+            })
