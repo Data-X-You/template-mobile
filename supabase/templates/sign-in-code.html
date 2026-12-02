@@ -1,0 +1,16 @@
+<!--
+  Sign-in code email. The app asks for the 6-digit code, so there is deliberately no link.
+  Used for both "Confirm sign up" (first sign-in) and "Magic link" (every sign-in after).
+  Local: wired up in supabase/config.toml. Hosted: paste into Authentication > Emails for
+  both templates, with the subject "Your My App code: {{ .Token }}".
+  Replace "My App" and the colors with the project's brand.
+-->
+<div style="margin:0;padding:24px 12px;background:#f9f6f0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#2c2c2c">
+  <div style="max-width:440px;margin:0 auto;background:#ffffff;border-radius:16px;padding:28px 24px">
+    <p style="margin:0 0 4px;font-size:13px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6a9756">My App</p>
+    <h1 style="margin:0 0 12px;font-size:24px;line-height:1.2">Your sign-in code</h1>
+    <p style="margin:0 0 20px;font-size:16px;line-height:1.45;color:#555555">Enter this code in the app to sign in.</p>
+    <p style="margin:0 0 20px;padding:16px;background:#f2efe8;border-radius:12px;text-align:center;font-size:34px;font-weight:700;letter-spacing:8px">{{ .Token }}</p>
+    <p style="margin:0;font-size:14px;line-height:1.45;color:#777777">The code expires in one hour. If you did not ask to sign in, you can ignore this email.</p>
+  </div>
+</div>
