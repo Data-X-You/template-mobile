@@ -1,41 +1,66 @@
 {
-  "name": "my-mobile-app",
-  "version": "0.1.0",
+  "name": "my-app",
+  "version": "1.0.0",
   "private": true,
-  "packageManager": "pnpm@10.6.0",
-  "engines": {
-    "node": ">=22.0.0"
-  },
   "main": "expo-router/entry",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "expo start",
-    "android": "expo run:android",
-    "ios": "expo run:ios",
-    "lint": "eslint .",
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "expo lint --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "format": "prettier --write ."
+    "test": "jest",
+    "test:ci": "jest --ci",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check:copy": "node scripts/check-copy.mjs",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run check:copy",
+    "doctor": "expo-doctor",
+    "db:types": "supabase gen types typescript --linked --schema public > src/lib/database.types.ts",
+    "prepare": "husky"
   },
   "dependencies": {
-    "expo": "~55.0.6",
-    "expo-router": "~4.0.0",
-    "expo-status-bar": "~2.0.0",
-    "expo-font": "~13.0.0",
-    "expo-splash-screen": "~0.29.0",
-    "react": "19.0.0",
-    "react-native": "0.77.0",
-    "react-native-safe-area-context": "4.12.0",
-    "react-native-screens": "~4.4.0",
-    "react-native-reanimated": "~3.16.0",
-    "@supabase/supabase-js": "^2.99.1",
-    "zod": "^3.24.0"
+    "@supabase/supabase-js": "^2.120.0",
+    "expo": "~58.1.1",
+    "expo-constants": "~58.0.16",
+    "expo-dev-client": "~58.0.22",
+    "expo-linking": "~58.0.17",
+    "expo-router": "~58.0.34",
+    "expo-splash-screen": "~58.0.15",
+    "expo-sqlite": "~58.0.18",
+    "expo-status-bar": "~58.0.5",
+    "expo-system-ui": "~58.0.7",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1",
+    "react-native-screens": "~4.30.1",
+    "react-native-url-polyfill": "^4.0.0",
+    "react-native-web": "~0.21.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@types/react": "~19.0.0",
-    "typescript": "^5.8.0",
-    "eslint": "^9.22.0",
-    "@eslint/js": "^9.22.0",
-    "typescript-eslint": "^8.0.0",
-    "prettier": "^3.3.0",
-    "babel-preset-expo": "~12.0.0"
+    "@types/jest": "^30.0.0",
+    "@types/react": "~19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-expo": "~58.0.4",
+    "eslint-config-prettier": "^10.1.9",
+    "husky": "^9.1.7",
+    "jest": "^30.5.2",
+    "jest-expo": "~58.0.16",
+    "lint-staged": "^17.6.3",
+    "prettier": "^3.10.1",
+    "typescript": "~6.0.3"
+  },
+  "lint-staged": {
+    "*.{ts,tsx,js,mjs}": [
+      "eslint --max-warnings 0 --no-warn-ignored --fix",
+      "prettier --write"
+    ],
+    "*.{json,md,yml,yaml}": "prettier --write"
   }
 }

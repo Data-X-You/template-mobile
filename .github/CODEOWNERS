@@ -1,7 +1,9 @@
-# Global owners
+# Everyone reviews everything
 * @Data-X-You/developers
 
-# Infrastructure
+# Infrastructure, app config and the database need admin review
 .github/ @Data-X-You/admins
-app.json @Data-X-You/admins
 package.json @Data-X-You/admins
+app.json @Data-X-You/admins
+eas.json @Data-X-You/admins
+supabase/ @Data-X-You/admins

@@ -1,7 +1,7 @@
 name: Bug Report
 description: File a bug report
-title: "[Bug]: "
-labels: ["bug", "triage"]
+title: '[Bug]: '
+labels: ['bug', 'triage']
 body:
   - type: markdown
     attributes:
@@ -43,6 +43,7 @@ body:
         - iOS
         - Android
         - Both
+        - Web
     validations:
       required: true
   - type: dropdown
@@ -60,4 +61,4 @@ body:
     id: environment
     attributes:
       label: Environment
-      placeholder: "Device: iPhone 15 Pro\nOS: iOS 17.4\nExpo SDK: 55\nApp version: 1.0.0"
+      placeholder: "Device: iPhone 16\nOS: iOS 26.1\nApp version and build: 1.0.0 (12)\nBuild type: preview"
