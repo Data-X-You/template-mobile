@@ -1,0 +1,13 @@
+package-lock.json
+# docs/ is the hand-written project contract; formatting churn hides real edits.
+docs/
+supabase/migrations/
+supabase/templates/
+supabase/.temp/
+src/lib/database.types.ts
+assets/
+.expo/
+dist/
+coverage/
+ios/
+android/
